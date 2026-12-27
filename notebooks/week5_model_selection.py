@@ -110,14 +110,21 @@ def call_gemini(model, prompt):
 _qwen = {}
 
 
+def load_qwen():
+    """Setup step, timed separately so it is not counted as inference latency."""
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    start = time.perf_counter()
+    tok = AutoTokenizer.from_pretrained(QWEN_ID)
+    model = AutoModelForCausalLM.from_pretrained(QWEN_ID, torch_dtype=torch.float32)
+    model.eval()
+    _qwen.update(tok=tok, model=model)
+    print(f"Qwen setup (download/load) took {time.perf_counter() - start:.1f}s; "
+          f"revision: {getattr(model.config, '_commit_hash', 'N.V.')}")
+
+
 def call_qwen(prompt):
     import torch
-    if not _qwen:
-        from transformers import AutoModelForCausalLM, AutoTokenizer
-        tok = AutoTokenizer.from_pretrained(QWEN_ID)
-        model = AutoModelForCausalLM.from_pretrained(QWEN_ID, torch_dtype=torch.float32)
-        model.eval()
-        _qwen.update(tok=tok, model=model)
     tok, model = _qwen["tok"], _qwen["model"]
     msgs = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": prompt}]
     text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
@@ -174,7 +181,7 @@ def main():
             raise SystemExit("GEMINI_API_KEY is not set (use an environment variable or an ignored .env file).")
 
     cols = ["run_utc", "model", "item_id", "category", "response", "latency_s", "attempts",
-            "input_tokens", "output_tokens", "list_price_usd_if_paid", "error",
+            "input_tokens", "output_tokens", "list_price_usd_if_paid", "status", "failure_type", "error", "config",
             "auto_hint", "unknown_numbers", "score", "notes"]
     new_file = not RESULTS_FILE.exists()
     with open(RESULTS_FILE, "a", newline="", encoding="utf-8") as fh:
@@ -182,6 +189,8 @@ def main():
         if new_file:
             w.writeheader()
         for model in args.models:
+            if model == "qwen":
+                load_qwen()
             for item in data["items"]:
                 prompt = build_prompt(item, data)
                 resp, tin, tout, err, lat, att = run_one(model, prompt)
@@ -195,7 +204,12 @@ def main():
                     run_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     model=QWEN_ID if model == "qwen" else model, item_id=item["id"],
                     category=item["category"], response=resp, latency_s=lat, attempts=att,
-                    input_tokens=tin, output_tokens=tout, list_price_usd_if_paid=price, error=err,
+                    input_tokens=tin, output_tokens=tout, list_price_usd_if_paid=price,
+                    status="ERROR" if err else "OK", failure_type=err.split(":")[0] if err else "",
+                    error=err,
+                    config=("CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading"
+                            if model == "qwen" else
+                            "Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network"),
                     auto_hint=auto_hint(item, resp) if resp else "no response",
                     unknown_numbers=unknown_numbers(item, prompt, resp) if resp else "",
                     score="", notes="")
