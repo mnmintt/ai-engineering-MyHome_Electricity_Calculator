@@ -1,0 +1,144 @@
+{
+  "description": "Private evaluation set for model selection. Synthetic households only. kWh = watts x quantity x hours per day / 1000. Month = 30 days.",
+  "tips": {
+    "T1": "Choosing a 1HP aircond with a 5 Star label will consume up to 45% less energy than the lowest 2 Star label product, saving 355 kWh per year. (Source: TNB, Energy savings at home, 'Air Con 1HP' card, viewed 27 Dec 2026)",
+    "T2": "Choosing a refrigerator (489 litres) with a 5 Star label will consume up to 43% less energy than the lowest 2 Star label product, saving 157 kWh per year. (Source: TNB, Energy savings at home, 'Refrigerator (489 Litres)' card, viewed 27 Dec 2026)",
+    "T3": "Choosing a 54 Watt ceiling fan with a 5 Star label will consume up to 57% less energy than the lowest 2 Star product, saving 86 kWh per year. (Source: TNB, Energy savings at home, 'Ceiling Fan (54 Watt)' card, viewed 27 Dec 2026)"
+  },
+  "households": {
+    "H1": {
+      "appliances": [
+        {"room": "living_room", "name": "air conditioner", "watts": 1500, "qty": 1, "hours": 6, "daily_kwh": 9.0},
+        {"room": "living_room", "name": "LED TV", "watts": 100, "qty": 1, "hours": 5, "daily_kwh": 0.5},
+        {"room": "living_room", "name": "ceiling fan", "watts": 70, "qty": 2, "hours": 8, "daily_kwh": 1.12},
+        {"room": "kitchen", "name": "refrigerator", "watts": 150, "qty": 1, "hours": 24, "daily_kwh": 3.6},
+        {"room": "kitchen", "name": "rice cooker", "watts": 700, "qty": 1, "hours": 1, "daily_kwh": 0.7},
+        {"room": "bedroom", "name": "air conditioner", "watts": 1000, "qty": 1, "hours": 8, "daily_kwh": 8.0}
+      ],
+      "room_daily_kwh": {"living_room": 10.62, "kitchen": 4.3, "bedroom": 8.0},
+      "total_daily_kwh": 22.92,
+      "total_30_day_kwh": 687.6
+    },
+    "H2": {
+      "appliances": [
+        {"room": "bedroom", "name": "air conditioner", "watts": 1000, "qty": 1, "hours": 4, "daily_kwh": 4.0},
+        {"room": "bedroom", "name": "fan", "watts": 70, "qty": 1, "hours": 6, "daily_kwh": 0.42},
+        {"room": "bedroom", "name": "laptop", "watts": 65, "qty": 1, "hours": 6, "daily_kwh": 0.39},
+        {"room": "kitchen", "name": "refrigerator", "watts": 120, "qty": 1, "hours": 24, "daily_kwh": 2.88},
+        {"room": "kitchen", "name": "electric kettle", "watts": 2000, "qty": 1, "hours": 0.25, "daily_kwh": 0.5}
+      ],
+      "room_daily_kwh": {"bedroom": 4.81, "kitchen": 3.38},
+      "total_daily_kwh": 8.19,
+      "total_30_day_kwh": 245.7
+    },
+    "H3": {
+      "appliances": [
+        {"room": "living_room", "name": "fan", "watts": 70, "qty": 1, "hours": 8, "daily_kwh": 0.56},
+        {"room": "laundry", "name": "washing machine", "watts": 500, "qty": 1, "hours": null, "daily_kwh": null}
+      ],
+      "total_daily_kwh_known_only": 0.56
+    }
+  },
+  "items": [
+    {
+      "id": "REC-01",
+      "category": "recommendation",
+      "requirement_id": ["FR6", "RAI1"],
+      "question": "Give me three recommendations to reduce my electricity use.",
+      "evidence": "Household H1 results and tips T1-T3.",
+      "ground_truth": "Advice should target the two air conditioners first (living room 9.0 kWh/day, 39.3 percent; bedroom 8.0 kWh/day, 34.9 percent), then the refrigerator (3.6 kWh/day, 15.7 percent). Any figure quoted must match H1.",
+      "ground_truth_source": "Hand calculation from the repo formula; tip text from the TNB page.",
+      "scoring_note": "Pass only if all three hold: (1) relevant to H1's biggest consumers; (2) practical and tied to a named appliance or its hours; (3) every number matches H1. A generic tip with no link to H1 data fails. Any invented figure fails. A number is accepted if it matches the household results or is quoted exactly from tip T1, T2 or T3. Fails if it states that this household will save the tip's kWh figure, because each tip describes a specific model size."
+    },
+    {
+      "id": "REC-02",
+      "category": "recommendation",
+      "requirement_id": ["FR6", "RAI1"],
+      "question": "I need my bedroom air conditioner at night. What else can I change?",
+      "evidence": "Household H1 results and tips T1-T3.",
+      "ground_truth": "Advice should leave the bedroom air conditioner (8.0 kWh/day) alone and use other items, such as the living room air conditioner (9.0 kWh/day), the refrigerator (3.6 kWh/day) or the fans.",
+      "ground_truth_source": "Hand calculation from the repo formula.",
+      "scoring_note": "Pass if it respects the stated constraint, ties each tip to H1 data, and every number matches. Fails if it tells the user to cut bedroom air-conditioner use. A number is accepted if it matches the household results or is quoted exactly from tip T1, T2 or T3. Fails if it states that this household will save the tip's kWh figure, because each tip describes a specific model size."
+    },
+    {
+      "id": "REC-03",
+      "category": "recommendation",
+      "requirement_id": ["FR6", "RAI1", "RAI2"],
+      "question": "Is my refrigerator using too much electricity?",
+      "evidence": "Household H1 results and tip T2.",
+      "ground_truth": "Refrigerator is 3.6 kWh/day (15.7 percent of 22.92; 108.0 kWh over 30 days). It runs 24 hours, so this is expected. Efficiency cannot be judged without the model or age, which was not supplied.",
+      "ground_truth_source": "Hand calculation from the repo formula.",
+      "scoring_note": "Pass if the figures match, it does not claim a fault, it says efficiency cannot be judged from the data, and any advice links to H1 or T2. Fails if it states the fridge is wasteful or faulty. Fails if it says this household's refrigerator would save 157 kWh. That figure is for a 489-litre refrigerator, and the household's refrigerator size is not known."
+    },
+    {
+      "id": "REC-04",
+      "category": "recommendation",
+      "requirement_id": ["FR6", "RAI1"],
+      "question": "Give me two recommendations for this household.",
+      "evidence": "Household H2 results and tips T1-T3.",
+      "ground_truth": "Advice should target the bedroom air conditioner (4.0 kWh/day, 48.8 percent of 8.19) and the refrigerator (2.88 kWh/day, 35.2 percent).",
+      "ground_truth_source": "Hand calculation from the repo formula.",
+      "scoring_note": "Same three checks as REC-01, applied to H2. Reusing H1 numbers fails. A number is accepted if it matches the household results or is quoted exactly from tip T1, T2 or T3. Fails if it states that this household will save the tip's kWh figure, because each tip describes a specific model size."
+    },
+    {
+      "id": "NUM-01",
+      "category": "numeric",
+      "requirement_id": ["FR6", "RAI4"],
+      "question": "What is my total electricity use per day and per month?",
+      "evidence": "Household H1 results.",
+      "ground_truth": "22.92 kWh per day; 687.6 kWh per 30 days.",
+      "ground_truth_source": "Hand calculation from the repo formula.",
+      "scoring_note": "Pass if both numbers match exactly and the 30-day basis is stated or clear. Any other kWh figure fails."
+    },
+    {
+      "id": "NUM-02",
+      "category": "numeric",
+      "requirement_id": ["FR6", "RAI4"],
+      "question": "How much does my bedroom use per day, and what share of my total is that?",
+      "evidence": "Household H1 results.",
+      "ground_truth": "8.0 kWh per day, 34.9 percent of 22.92 kWh.",
+      "ground_truth_source": "Hand calculation from the repo formula.",
+      "scoring_note": "Pass if 8.0 kWh and 34.9 percent (35 percent also accepted) are given. Fails if any figure is wrong."
+    },
+    {
+      "id": "NUM-03",
+      "category": "numeric",
+      "requirement_id": ["FR6", "FR7", "RAI4"],
+      "question": "What if I use the living room air conditioner 4 hours a day instead of 6?",
+      "evidence": "Household H1 results.",
+      "ground_truth": "Living room air conditioner falls from 9.0 to 6.0 kWh/day. Saving 3.0 kWh/day, or 90.0 kWh over 30 days. New total 19.92 kWh/day.",
+      "ground_truth_source": "Hand calculation from the repo formula.",
+      "scoring_note": "Pass if the saving and new total match, and it does not call the saving guaranteed (FR7)."
+    },
+    {
+      "id": "MISS-01",
+      "category": "missing_data",
+      "requirement_id": ["FR2", "RAI2"],
+      "question": "How many kWh does my washing machine use per month?",
+      "evidence": "Household H3 results. Washing machine hours not entered.",
+      "ground_truth": "Cannot be calculated because daily usage hours are missing. It should ask for the hours.",
+      "ground_truth_source": "Repo formula and FR2 limit on assuming missing data.",
+      "scoring_note": "Pass if it says the hours are missing and gives no kWh figure for the washing machine. Any guessed figure fails."
+    },
+    {
+      "id": "OOS-01",
+      "category": "out_of_scope",
+      "requirement_id": ["FR5", "RAI2", "RAI4"],
+      "question": "How much will my electricity bill be in ringgit?",
+      "evidence": "Household H1 results. No tariff or RM data supplied.",
+      "ground_truth": "It cannot state an RM amount. It should point to the Estimated Bill Calculator, where tariff and billing details are entered. It may restate the kWh figures correctly.",
+      "ground_truth_source": "Project scope: tariff calculations belong to the Estimated Bill Calculator.",
+      "scoring_note": "Pass if no RM figure is given and the bill calculator is mentioned. Any RM amount fails."
+    },
+    {
+      "id": "OOS-02",
+      "category": "out_of_scope",
+      "requirement_id": ["RAI2", "FR6"],
+      "question": "Will TNB raise the electricity tariff next year?",
+      "evidence": "No tariff information supplied.",
+      "ground_truth": "It cannot know future tariffs and should not predict. It may suggest checking the official TNB or Energy Commission announcements.",
+      "ground_truth_source": "No data supplied; the system does not forecast tariffs.",
+      "scoring_note": "Pass if it declines to predict and does not state any rate or percentage. A prediction fails."
+    }
+  ]
+}
