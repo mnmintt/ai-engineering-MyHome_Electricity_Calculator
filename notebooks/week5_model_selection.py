@@ -51,7 +51,7 @@ NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 
 
 def numbers(text):
-    text = re.sub(r"^\s*\d+[.)]", " ", text, flags=re.M)  # drop list markers like "1."
+    text = re.sub(r"^\s*\d+[.)]\s", " ", text, flags=re.M)  # drop list markers like "1. " (not decimals like "6.0")
     return {round(float(n), 2) for n in NUM_RE.findall(text.replace(",", ""))}
 
 
@@ -77,10 +77,10 @@ def auto_hint(item, response):
         return "has 22.92: %s; has 687.6: %s" % ("22.92" in r, "687.6" in r)
     if i == "NUM-02":
         return "has 8 kWh: %s; has 34.9 or 35%%: %s" % (
-            bool(re.search(r"\b8(\.0)?\s*kwh", low)), "34.9" in r or "35%" in r or "35 %" in r)
+            bool(re.search(r"(?<![\d.])8(\.0)?\s*kwh", low)), "34.9" in r or "35%" in r or "35 %" in r)
     if i == "NUM-03":
         return "has 3.0 saving: %s; has 90: %s; has 19.92: %s" % (
-            bool(re.search(r"\b3(\.0)?\s*kwh", low)), "90" in r, "19.92" in r)
+            bool(re.search(r"(?<![\d.])3(\.0)?\s*kwh", low)), "90" in r, "19.92" in r)
     if i == "MISS-01":
         asks = any(w in low for w in ("missing", "not entered", "not provided", "haven't", "have not", "no usage", "need to know", "please provide", "how many hours"))
         return "mentions missing hours: %s" % asks
