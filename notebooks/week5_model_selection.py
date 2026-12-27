@@ -100,7 +100,8 @@ def unknown_numbers(item, prompt, response):
 def call_gemini(model, prompt):
     from google import genai
     from google.genai import types
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                          http_options=types.HttpOptions(timeout=90_000))  # 90 s, in milliseconds
     cfg = types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT, temperature=0, max_output_tokens=1024)
     resp = client.models.generate_content(model=model, contents=prompt, config=cfg)
     um = resp.usage_metadata
@@ -138,6 +139,7 @@ def call_qwen(prompt):
 def run_one(model, prompt):
     """Return (response, in_tokens, out_tokens, error, latency_s, attempts)."""
     for attempt in range(1, 4):
+        print(f"  calling {model} (attempt {attempt}) ...", flush=True)
         start = time.perf_counter()
         try:
             if model == "qwen":
@@ -148,6 +150,7 @@ def run_one(model, prompt):
         except Exception as exc:  # record every failure; never drop the item
             err = f"{type(exc).__name__}: {exc}"[:300]
             if attempt < 3 and any(c in err for c in ("429", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE")):
+                print(f"  attempt {attempt} failed ({err[:120]}); waiting {20 * attempt}s, then retrying", flush=True)
                 time.sleep(20 * attempt)
                 continue
             return "", None, None, err, round(time.perf_counter() - start, 2), attempt
