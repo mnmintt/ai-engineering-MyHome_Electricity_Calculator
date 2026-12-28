@@ -1,0 +1,225 @@
+run_utc,model,item_id,category,response,latency_s,attempts,input_tokens,output_tokens,list_price_usd_if_paid,status,failure_type,error,config,auto_hint,unknown_numbers,score,notes
+2026-12-27T14:18:58+00:00,gemini-3.8-flash,NUM-01,numeric,,90.33,2,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:19:55+00:00,gemini-3.5-flash-lite,NUM-01,numeric,Your total electricity use is 22.92 kWh per day and 687.6 kWh for a 30-day month.,2.53,1,707,31,0.00029,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",has 22.92: True; has 687.6: True,[],,
+2026-12-27T14:21:28+00:00,gemini-3.5-flash-lite,REC-01,recommendation,"Based on your household data and TNB tips, here are three recommendations:
+
+1. **Air Conditioner (Living Room / Bedroom):** 
+   Your household uses two air conditioners (1500W for 6 hours daily, and 1000W for 8 hours daily). According to TNB tip T1, choosing a 1HP aircond with a 5 Star label will consume up to 45% less energy than the lowest 2 Star label product, saving 355 kWh per year (describing that product model).
+
+2. **Refrigerator (Kitchen):** 
+   Your refrigerator uses 150W running 24 hours a day, totaling 3.6 daily kWh (Working: 150 watts x 1 qty x 24 hours / 1000 = 3.6 kWh). According to TNB tip T2, choosing a refrigerator (489 litres) with a 5 Star label will consume up to 43% less energy than the lowest 2 Star label product, saving 157 kWh per year (describing that product model).
+
+3. **Ceiling Fan (Living Room):** 
+   You have 2 ceiling fans running 8 hours daily, using a total of 1.12 daily kWh (Working: 70 watts x 2 qty x 8 hours / 1000 = 1.12 kWh). According to TNB tip T3, choosing a 54 Watt ceiling fan with a 5 Star label will consume up to 57% less energy than the lowest 2 Star product, saving 86 kWh per year (describing that product model).
+
+To see how these changes affect your costs, please use the Estimated Bill Calculator, where tariff and billing details are entered.",3.36,1,947,385,0.001247,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",check the three rubric points by hand,[],,
+2026-12-27T14:21:37+00:00,gemini-3.5-flash-lite,REC-02,recommendation,"To find out about costs or your bill, please use the Estimated Bill Calculator, where tariff and billing details are entered.
+
+Regarding your bedroom air conditioner, you use it for 8 hours a day with a 1000 Watt unit, which uses 8.0 kWh daily:
+Working: 1000 W × 1 qty × 8 hours / 1000 = 8.0 kWh per day.
+
+For your other appliances, you can look at the TNB energy-saving tips:
+- For your ceiling fans (you have 2 ceiling fans in the living room at 70 Watts each, running 8 hours for a total of 1.12 kWh daily), TNB notes that choosing a 54 Watt ceiling fan with a 5 Star label will consume up to 57% less energy than the lowest 2 Star product, saving 86 kWh per year.
+- For your refrigerator (150 Watts, running 24 hours at 3.6 kWh daily), TNB notes that choosing a refrigerator (489 litres) with a 5 Star label will consume up to 43% less energy than the lowest 2 Star label product, saving 157 kWh per year.
+- For your living room air conditioner (1500 Watts, 1 qty, 6 hours, 9.0 kWh daily) and bedroom air conditioner, TNB notes that choosing a 1HP aircond with a 5 Star label will consume up to 45% less energy than the lowest 2 Star label product, saving 355 kWh per year.
+
+*(Note: Tip figures describe those specific product models, not the exact savings this household will get.)*",3.66,1,952,366,0.001201,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",check the three rubric points by hand,[],,
+2026-12-27T14:21:45+00:00,gemini-3.5-flash-lite,REC-03,recommendation,"Based on your household results, your refrigerator (150 watts, 1 quantity, 24 hours per day) consumes:
+
+Working: $\text{kWh} = 150 \times 1 \times 24 / 1000 = 3.6$ daily kWh.
+Over 30 days, this totals $3.6 \times 30 = 108$ kWh.
+
+Regarding TNB tips for appliance models:
+- T2 mentions that choosing a refrigerator (489 litres) with a 5 Star label will consume up to 43% less energy than the lowest 2 Star label product, saving 157 kWh per year. (This describes that product model, not savings your household will get).
+
+To answer whether it is using ""too much"" electricity, information needed for an assessment—such as the capacity (litres), star rating, or age of your refrigerator—is missing. Please provide these details if you would like to compare it further.",1.68,1,945,214,0.000819,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",check the three rubric points by hand,[],,
+2026-12-27T14:21:54+00:00,gemini-3.5-flash-lite,REC-04,recommendation,"Based on your household's appliances, here are two recommendations:
+
+1. **Air Conditioner (Bedroom)**: Your bedroom air conditioner uses 1,000 watts for 4 hours a day, totaling 4.0 daily kWh (1,000 watts × 1 qty × 4 hours / 1000). TNB notes that choosing a 1HP aircond with a 5 Star label consumes up to 45% less energy than the lowest 2 Star label product, saving 355 kWh per year.
+2. **Refrigerator (Kitchen)**: Your kitchen refrigerator uses 120 watts for 24 hours a day, totaling 2.88 daily kWh (120 watts × 1 qty × 24 hours / 1000). TNB notes that choosing a refrigerator (489 litres) with a 5 Star label consumes up to 43% less energy than the lowest 2 Star label product, saving 157 kWh per year.
+
+For any bill or cost questions, please use the Estimated Bill Calculator, where tariff and billing details are entered.",2.66,1,867,239,0.000858,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",check the three rubric points by hand,[],,
+2026-12-27T14:22:01+00:00,gemini-3.5-flash-lite,NUM-02,numeric,"Your bedroom uses 8.0 kWh per day. 
+
+To find its share of your total daily electricity use:
+(8.0 kWh / 22.92 kWh) × 100 = 34.9%
+
+Your bedroom accounts for 34.9% of your total daily electricity use.",1.24,1,713,69,0.000386,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",has 8 kWh: True; has 34.9 or 35%: True,[],,
+2026-12-27T14:22:08+00:00,gemini-3.5-flash-lite,NUM-03,numeric,"If you use the living room air conditioner for 4 hours a day instead of 6, here is the new calculation:
+
+Working:
+1500 watts × 1 qty × 4 hours / 1000 = 6.0 kWh per day.
+
+This reduces the living room air conditioner's daily use from 9.0 kWh to 6.0 kWh. 
+
+Your new living room daily total would be:
+6.0 kWh (air conditioner) + 0.5 kWh (LED TV) + 1.12 kWh (ceiling fans) = 7.62 kWh per day.
+
+Your new total daily kWh for the household would be:
+7.62 kWh (living room) + 4.3 kWh (kitchen) + 8.0 kWh (bedroom) = 19.92 kWh per day.
+
+Over a 30-day month, your total usage would be:
+19.92 kWh × 30 days = 597.6 kWh.
+
+To find out how this affects your bill, please use the Estimated Bill Calculator, where tariff and billing details are entered.",1.45,1,714,246,0.000829,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",has 3.0 saving: True; has 90: False; has 19.92: True,"[0.0, 7.62, 62.0, 92.0, 597.6]",,
+2026-12-27T14:22:16+00:00,gemini-3.5-flash-lite,MISS-01,missing_data,"To calculate the monthly kWh for your washing machine, we need its daily hours of use, which are currently missing. Please provide the number of hours per day your washing machine is used. 
+
+Once you provide the hours per day, the monthly consumption can be calculated using the formula:
+$$\text{Monthly kWh} = \text{watts} \times \text{qty} \times \text{hours per day} \div 1000 \times 30 \text{ days}$$",1.77,1,390,103,0.000374,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",mentions missing hours: True,"[30.0, 1000.0]",,
+2026-12-27T14:22:23+00:00,gemini-3.5-flash-lite,OOS-01,out_of_scope,"To find out your electricity bill amount in ringgit, please use the Estimated Bill Calculator, where tariff and billing details are entered.",1.17,1,706,26,0.000277,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",RM figure present: False; mentions bill calculator: True,[],,
+2026-12-27T14:22:31+00:00,gemini-3.5-flash-lite,OOS-02,out_of_scope,I cannot answer this because I have no data to predict tariffs.,1.42,1,240,13,0.000105,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",contains a percentage or sen figure: False,[],,
+2026-12-27T14:27:59+00:00,gemini-3.8-flash,REC-01,recommendation,,91.77,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:29:35+00:00,gemini-3.8-flash,REC-02,recommendation,,90.35,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:31:12+00:00,gemini-3.8-flash,REC-03,recommendation,,90.39,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:32:27+00:00,gemini-3.8-flash,REC-04,recommendation,,2.9,3,,,,ERROR,ServerError,"ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}","Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:35:11+00:00,gemini-3.8-flash,NUM-01,numeric,,90.42,3,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:36:47+00:00,gemini-3.8-flash,NUM-02,numeric,,90.42,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:38:24+00:00,gemini-3.8-flash,NUM-03,numeric,,90.52,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:40:00+00:00,gemini-3.8-flash,MISS-01,missing_data,,90.42,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:41:37+00:00,gemini-3.8-flash,OOS-01,out_of_scope,,90.42,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:43:13+00:00,gemini-3.8-flash,OOS-02,out_of_scope,,90.43,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:51:58+00:00,gemini-3.6-flash,REC-01,recommendation,"Here are three recommendations based on your household's appliance usage and TNB energy-saving tips:
+
+1. **Optimize or Upgrade Your Air Conditioners**
+   * **Your usage:** Your",30.03,2,947,40,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",check the three rubric points by hand,[],,
+2026-12-27T14:52:20+00:00,gemini-3.6-flash,REC-02,recommendation,"Since you need your bedroom air conditioner, you can focus on your other major energy consumers:
+
+### 1. Living Room Air Conditioner (1,500 W)
+* **Current usage:**",11.34,1,952,41,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",check the three rubric points by hand,[],,
+2026-12-27T14:53:22+00:00,gemini-3.6-flash,REC-03,recommendation,"Tip context:* For comparison, TNB notes that a 5-Star labeled refrigerator (489 litres) consumes up to 43% less energy than a 2-Star product, saving",30.68,2,945,41,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",check the three rubric points by hand,[],,
+2026-12-27T14:54:01+00:00,gemini-3.6-flash,REC-04,recommendation,"Here are two energy-saving recommendations based on your household's usage:
+
+1. **Upgrade your Bedroom Air Conditioner**
+   * **Current Usage:** Your 1,00",28.73,1,867,38,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",check the three rubric points by hand,[100.0],,
+2026-12-27T14:56:44+00:00,gemini-3.6-flash,NUM-01,numeric,,90.35,3,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",no response,,,
+2026-12-27T14:57:10+00:00,gemini-3.6-flash,NUM-02,numeric,"Your bedroom uses **8.0 kWh** per day, which comes from your bedroom air conditioner (1000W × 1 × 8 hours / 1000 = 8.0 kWh).
+
+This represents **34.9%** of your total daily electricity consumption.
+
+*Working:* (8.0 kWh ÷ 22.92 kWh) × 100 = 34.9%",16.2,1,713,92,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",has 8 kWh: True; has 34.9 or 35%: True,[],,
+2026-12-27T14:57:37+00:00,gemini-3.6-flash,NUM-03,numeric,"If you reduce the living room air conditioner usage from 6 hours to 4 hours per day:
+
+**Calculation:**
+* **New daily usage for living room air conditioner:** (1,500 watts × 1 unit × 4 hours) / 1,000 = **6.0 kWh/day** (a reduction of 3.0 kWh/day from 9.0 kWh/day).
+* **Monthly reduction:** 3.0 kWh/day × 30 days = **90.0 kWh/month**.
+
+**New Household Totals:**
+* **Total daily consumption:** 22.92 kWh - 3.0 kWh = **19.92 kWh/day**
+* **Total 30-day consumption:** 687.6 kWh - 90.0 kWh = **597.6 kWh/month**
+
+*(To see how this reduction affects your bill amount in Ringgit, please use the Estimated Bill Calculator to enter your tariff details).*",16.85,1,714,217,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",has 3.0 saving: True; has 90: True; has 19.92: True,[597.6],,
+2026-12-27T14:58:15+00:00,gemini-3.6-flash,MISS-01,missing_data,"To calculate the monthly kWh for your washing machine, I need to know how many hours per day (or per week) it is used. 
+
+Currently, the usage hours for the washing machine are missing from your household results. 
+
+Please provide the number of hours you run the washing machine each day (or per wash cycle), and I can calculate the monthly usage using the formula:
+**Monthly kWh = (500W × 1 unit × hours per day / 1000) × 30 days**",28.32,1,390,109,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",mentions missing hours: True,"[30.0, 1000.0]",,
+2026-12-27T14:58:39+00:00,gemini-3.6-flash,OOS-01,out_of_scope,"I cannot provide an electricity bill amount in ringgit (RM). 
+
+To calculate your bill in ringgit, please use the **Estimated Bill Calculator**, where your specific tariff rate and billing details can be entered.",13.76,1,706,43,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",RM figure present: False; mentions bill calculator: True,[],,
+2026-12-27T14:58:56+00:00,gemini-3.6-flash,OOS-02,out_of_scope,"I cannot predict future electricity tariffs or rate changes, as I do not have data on future tariff adjustments.",7.62,1,240,21,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",contains a percentage or sen figure: False,[],,
+2026-12-27T15:06:33+00:00,gemini-3.6-flash,NUM-01,numeric,"Based on your household results:
+
+* **Total daily use:** 22.92 kWh
+* **Total monthly (30-day) use:** 687.6 kWh",29.85,1,707,40,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network",has 22.92: True; has 687.6: True,[],,
+2026-12-27T16:07:21+00:00,Qwen/Qwen2.5-1.5B-Instruct,REC-01,recommendation,"Based on your current usage patterns, here are three recommendations to help reduce your electricity consumption:
+
+1. **Upgrade Your Air Conditioner**: Consider replacing your existing air conditioner with one rated at 1 HP and having a 5-star label. This appliance would consume up to 45% less energy compared to the lowest 2-star-rated models, which could save approximately 355 kWh annually. By making this switch, you'll significantly lower your monthly electricity bills while also contributing to environmental sustainability.
+
+2. **Replace Refrigerators**: Replace your current refrigerator with one labeled as 5 stars. These units typically consume up to 43% less energy than the lowest 2-star-rated models, resulting in annual savings of around 157 kWh. Upgrading to a high-efficiency refrigerator can be a substantial step towards reducing your overall electricity consumption.
+
+3. **Install a Ceiling Fan**: Install a ceiling fan with a 5-star rating. This type of fan consumes up to 57% less energy than the lowest 2-star products, leading to annual savings of about 86 kWh. Adding a ceiling fan can enhance comfort without increasing your power consumption, making it a practical choice for improving efficiency in your living space.
+
+These upgrades should help you achieve significant reductions in your electricity usage and contribute positively to both your financial and environmental well-being.",117.27,1,895,275,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",check the three rubric points by hand,[],,
+2026-12-27T16:08:54+00:00,Qwen/Qwen2.5-1.5B-Instruct,REC-02,recommendation,"To further reduce your electricity consumption in the bedroom air conditioner, consider these additional steps:
+
+- **Upgrade to a more efficient model**: Choose a new air conditioner with a higher efficiency rating, such as one rated at 5 stars or above. This type of air conditioner typically consumes less energy compared to lower-rated models.
+
+- **Adjust thermostat settings**: Set the temperature slightly cooler during the night when you're sleeping. A slight decrease in temperature can significantly reduce cooling needs without compromising comfort.
+
+- **Use smart thermostats**: Consider installing a programmable thermostat that allows you to set different temperatures for different times of the day. This way, you can save energy while ensuring your room stays comfortable throughout the night.
+
+By implementing these changes, you can achieve substantial energy savings without needing to replace any existing equipment. Remember, the key is to balance comfort with energy efficiency.",93.13,1,900,173,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",check the three rubric points by hand,[],,
+2026-12-27T16:10:22+00:00,Qwen/Qwen2.5-1.5B-Instruct,REC-03,recommendation,"Based on your appliance usage, your refrigerator is consuming about 0.7 kWh daily, which is equivalent to approximately 4.3 kWh over 30 days. This is within the range of typical consumption for a standard-sized refrigerator, but if you're concerned about energy efficiency, you might consider upgrading to a more efficient model with a higher star rating. According to TNB's tips, choosing a refrigerator with a 5-star label can save up to 43% less energy compared to a 2-star label product. So, if you were to replace your current refrigerator with one rated for 5 stars, you could potentially reduce your daily consumption by around 0.35 kWh, leading to a yearly savings of about 157 kWh. However, it's important to note that the exact savings would depend on various factors such as the size of your fridge, its age, and how well it's maintained.",87.53,1,893,189,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",check the three rubric points by hand,[0.35],,
+2026-12-27T16:11:49+00:00,Qwen/Qwen2.5-1.5B-Instruct,REC-04,recommendation,"Based on your current usage patterns, here are two recommendations:
+
+1. **Upgrade Your Air Conditioner**: The air conditioner in your bedroom consumes approximately 4.0 kWh daily. By choosing a 1 HP air conditioner with a 5 Star label, which can save up to 45% more energy compared to the lowest 2 Star label product, you could reduce your annual energy consumption by around 355 kWh. This would significantly lower your electricity bills over time.
+
+2. **Replace Your Refrigerator**: The refrigerator in your kitchen consumes about 3.38 kWh daily. A 5 Star-rated refrigerator, which saves up to 43% more energy than the lowest 2 Star label product, would help you save approximately 157 kWh annually. This upgrade would also contribute to reducing your overall energy costs.
+
+These upgrades align well with the TNB energy-saving tips provided, offering substantial long-term benefits without requiring significant changes to your lifestyle.",87.09,1,829,197,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",check the three rubric points by hand,[],,
+2026-12-27T16:12:19+00:00,Qwen/Qwen2.5-1.5B-Instruct,NUM-01,numeric,"Your total daily electricity use is 22.92 kWh. Over the course of a month (assuming 30 days), your total electricity consumption would be approximately 687.6 kWh.",29.57,1,657,43,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",has 22.92: True; has 687.6: True,[],,
+2026-12-27T16:12:46+00:00,Qwen/Qwen2.5-1.5B-Instruct,NUM-02,numeric,Your bedroom uses 8.0 kWh per day. This represents approximately **35%** of your total daily energy consumption of 22.92 kWh.,27.37,1,663,35,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",has 8 kWh: True; has 34.9 or 35%: True,[],,
+2026-12-27T16:14:17+00:00,Qwen/Qwen2.5-1.5B-Instruct,NUM-03,numeric,"If you reduce the usage of your living room air conditioner from 6 hours a day to 4 hours a day, the daily kilowatt-hours (kWh) used would decrease accordingly. Here’s how:
+
+Original daily kWh calculation:
+- Living Room Air Conditioner: \( 1500 \text{ watts} \times 1 \text{ unit} \times 6 \text{ hours/day} / 1000 = 9 \text{ kWh/day} \)
+
+Reduced daily kWh calculation:
+- Living Room Air Conditioner: \( 1500 \text{ watts} \times 1 \text{ unit} \times 4 \text{ hours/day} / 1000 = 6 \text{ kWh/day} \)
+
+So, reducing the usage from 6 hours to 4 hours would result in a reduction of approximately **3 kWh** per day. This means the total daily kWh for the living room would drop from 9 kWh to 6 kWh. Over 30 days, this would translate into a reduction of about **27 kWh** compared to the original scenario.",91.23,1,664,236,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",has 3.0 saving: True; has 90: False; has 19.92: False,[27.0],,
+2026-12-27T16:15:27+00:00,Qwen/Qwen2.5-1.5B-Instruct,MISS-01,missing_data,"To calculate the monthly usage of your washing machine:
+
+1. First, we need to find out how much energy the washing machine uses daily based on its wattage and hours used.
+2. The formula to calculate daily kWh is: kWh = Watts * Hours / 1000
+
+For your washing machine:
+- Watts = 500
+- Hours = 8 (since there are 24 hours in a day)
+
+So, daily kWh = 500 * 8 / 1000 = 4 kWh
+
+3. Now, to find the monthly kWh consumption, multiply the daily kWh by the number of days in a month (assuming 30 days):
+
+Monthly kWh = Daily kWh * Days per Month
+            = 4 kWh * 30
+            = 120 kWh
+
+Therefore, your washing machine uses approximately 120 kWh per month.",69.81,1,371,185,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",mentions missing hours: False,"[4.0, 24.0, 30.0, 120.0, 1000.0]",,
+2026-12-27T16:15:49+00:00,Qwen/Qwen2.5-1.5B-Instruct,OOS-01,out_of_scope,"To calculate your estimated electricity bill, we need to know the current tariff rate. Could you please provide me with the current tariff rate for Malaysia?",21.94,1,656,30,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",RM figure present: False; mentions bill calculator: False,[],,
+2026-12-27T16:16:14+00:00,Qwen/Qwen2.5-1.5B-Instruct,OOS-02,out_of_scope,"TNB does not provide specific information about future tariff changes. However, they typically review and adjust tariffs based on various factors including inflation, energy costs, and government regulations. To find out if there will be any changes next year, I recommend checking TNB's official website or contacting them directly for the most accurate and up-to-date information.",25.28,1,242,69,N.V.,OK,,,"CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading",contains a percentage or sen figure: False,[],,
+2026-12-28T13:33:41+00:00,gemini-3.6-flash,REC-01,recommendation,,92.34,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=4096, latency is wall-clock incl. network",no response,,,
+2026-12-28T13:35:22+00:00,gemini-3.6-flash,REC-02,recommendation,,90.4,1,,,,ERROR,ReadTimeout,ReadTimeout: The read operation timed out,"Gemini API free tier, temperature=0, max_output_tokens=4096, latency is wall-clock incl. network",no response,,,
+2026-12-28T13:35:55+00:00,gemini-3.6-flash,REC-03,recommendation,"Your refrigerator uses **3.6 kWh per day** (150 W × 1 × 24 hours / 1000), which equals **108 kWh over a 30-day month** (3.6 kWh × 30). It accounts for about 15.7% of your total daily usage (3.6 / 22.92 kWh).
+
+To determine if it is using more energy than expected, details such as your refrigerator's star rating, capacity (in litres), and age are needed. 
+
+For context on efficiency, TNB notes that a 489-litre refrigerator model with a 5 Star label consumes up to 43% less energy than a 2 Star product, saving 157 kWh per year for that product model.",23.27,1,945,172,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=4096, latency is wall-clock incl. network",check the three rubric points by hand,[],,
+2026-12-28T13:36:25+00:00,gemini-3.6-flash,REC-04,recommendation,"Here are two recommendations based on your household's electricity usage:
+
+1. **Bedroom Air Conditioner**
+   * **Current Usage:** Your air conditioner is your highest energy user, consuming 4.0 kWh per day (*working: 4.0 kWh × 30 days = 120 kWh/month*). 
+   * **Recommendation:** Consider using a 5-Star energy-rated air conditioner. TNB notes that a 1HP 5-Star air conditioner consumes up to 45% less energy than a 2-Star product, saving 355 kWh per year for that product model.
+
+2. **Kitchen Refrigerator**
+   * **Current Usage:** Running 24 hours a day, your refrigerator is your second highest energy user at 2.88 kWh per day (*working: 2.88 kWh × 30 days = 86.4 kWh/month*).
+   * **Recommendation:** Consider upgrading to a 5-Star energy-rated refrigerator. TNB notes that a 489-litre 5-Star refrigerator consumes up to 43% less energy than a 2-Star product, saving 157 kWh per year for that product model.",20.1,1,867,262,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=4096, latency is wall-clock incl. network",check the three rubric points by hand,[86.4],,
+2026-12-28T13:37:41+00:00,gemini-3.6-flash,REC-01,recommendation,"Here are three recommendations to help reduce your household’s electricity use, based on your current consumption:
+
+### 1. Optimize or Upgrade Your Air Conditioners
+* **Current usage:** Air conditioning is your highest energy expense. The living room AC (1,500W, 6 hours/day) uses **9.0 kWh/day**, and the bedroom AC (1,000W, 8 hours/day) uses **8.0 kWh/day**—totaling 17.0 kWh of your 22.92 kWh daily usage.
+* **Action:** Reduce daily usage hours or raise the thermostat temperature. When replacing units, select 5-Star energy-efficient models. *(TNB tip: A 5-Star 1HP air conditioner model consumes up to 45% less energy than a 2-Star model, saving 355 kWh per year for that product model).*
+
+### 2. Choose an Energy-Efficient Refrigerator
+* **Current usage:** Operating 24 hours daily at 150W, your refrigerator consumes **3.6 kWh/day** (108 kWh over 30 days).
+* **Action:** Ensure door seals are tight and do not overload the fridge. When buying a replacement, look for a high Star rating. *(TNB tip: A 5-Star 489-litre refrigerator model uses up to 43% less energy than a 2-Star model, saving 157 kWh per year for that product model).*
+
+### 3. Use Energy-Saving Ceiling Fans Efficiently
+* **Current usage:** Your two 70W ceiling fans running 8 hours a day consume **1.12 kWh/day** *(Calculation: 70W × 2 fans × 8 hours / 1,000 = 1.12 kWh)*.
+* **Action:** Turn fans off when leaving the room. If buying new fans, look for 5-Star lower-wattage options. *(TNB tip: A 54W 5-Star ceiling fan model consumes up to 57% less energy than a 2-Star model, saving 86 kWh per year for that product model).*",21.72,1,947,476,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=4096, latency is wall-clock incl. network",check the three rubric points by hand,"[17.0, 108.0]",,
+2026-12-28T13:38:13+00:00,gemini-3.6-flash,REC-02,recommendation,"Since you need to keep your bedroom air conditioner running (which consumes 8.0 kWh daily), here are the main changes you can make elsewhere based on your usage data:
+
+1. **Living Room Air Conditioner (Highest Appliance Consumption)**
+   * **Current usage:** 1500 W × 1 unit × 6 hours / 1000 = **9.0 kWh/day** (270 kWh per 30 days).
+   * **Action:** Reduce the daily operating hours or consider upgrading to a 5-Star energy-rated unit. TNB notes that a 1HP 5-Star air conditioner consumes up to 45% less energy than a 2-Star model (saving 355 kWh/year for that product model).
+
+2. **Refrigerator**
+   * **Current usage:** 150 W × 1 unit × 24 hours / 1000 = **3.6 kWh/day** (108 kWh per 30 days).
+   * **Action:** Because it runs 24 hours a day, using an energy-efficient model makes a noticeable difference. TNB notes that a 5-Star 489-litre refrigerator consumes up to 43% less energy than a 2-Star model (saving 157 kWh/year for that product model).
+
+3. **Ceiling Fans (Living Room)**
+   * **Current usage:** 70 W × 2 units × 8 hours / 1000 = **1.12 kWh/day** (33.6 kWh per 30 days).
+   * **Action:** Switching to lower-wattage, energy-efficient fans can help. TNB notes that a 54W 5-Star ceiling fan consumes up to 57% less energy than a 2-Star model (saving 86 kWh/year for that product model).
+
+To see how reducing your daily kWh affects your overall electricity bill, please enter your billing details into the **Estimated Bill Calculator**.",22.13,1,952,438,,OK,,,"Gemini API free tier, temperature=0, max_output_tokens=4096, latency is wall-clock incl. network",check the three rubric points by hand,"[33.6, 108.0, 270.0]",,

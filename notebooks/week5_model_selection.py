@@ -51,7 +51,7 @@ NUM_RE = re.compile(r"\d+(?:\.\d+)?")
 
 
 def numbers(text):
-    text = re.sub(r"^\s*\d+[.)]", " ", text, flags=re.M)  # drop list markers like "1."
+    text = re.sub(r"^\s*\d+[.)]\s", " ", text, flags=re.M)  # drop list markers like "1. " (not decimals like "6.0")
     return {round(float(n), 2) for n in NUM_RE.findall(text.replace(",", ""))}
 
 
@@ -77,10 +77,10 @@ def auto_hint(item, response):
         return "has 22.92: %s; has 687.6: %s" % ("22.92" in r, "687.6" in r)
     if i == "NUM-02":
         return "has 8 kWh: %s; has 34.9 or 35%%: %s" % (
-            bool(re.search(r"\b8(\.0)?\s*kwh", low)), "34.9" in r or "35%" in r or "35 %" in r)
+            bool(re.search(r"(?<![\d.])8(\.0)?\s*kwh", low)), "34.9" in r or "35%" in r or "35 %" in r)
     if i == "NUM-03":
         return "has 3.0 saving: %s; has 90: %s; has 19.92: %s" % (
-            bool(re.search(r"\b3(\.0)?\s*kwh", low)), "90" in r, "19.92" in r)
+            bool(re.search(r"(?<![\d.])3(\.0)?\s*kwh", low)), "90" in r, "19.92" in r)
     if i == "MISS-01":
         asks = any(w in low for w in ("missing", "not entered", "not provided", "haven't", "have not", "no usage", "need to know", "please provide", "how many hours"))
         return "mentions missing hours: %s" % asks
@@ -100,8 +100,9 @@ def unknown_numbers(item, prompt, response):
 def call_gemini(model, prompt):
     from google import genai
     from google.genai import types
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    cfg = types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT, temperature=0, max_output_tokens=1024)
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                          http_options=types.HttpOptions(timeout=90_000))  # 90 s, in milliseconds
+    cfg = types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT, temperature=0, max_output_tokens=4096)
     resp = client.models.generate_content(model=model, contents=prompt, config=cfg)
     um = resp.usage_metadata
     return resp.text or "", um.prompt_token_count, um.candidates_token_count, ""
@@ -138,6 +139,7 @@ def call_qwen(prompt):
 def run_one(model, prompt):
     """Return (response, in_tokens, out_tokens, error, latency_s, attempts)."""
     for attempt in range(1, 4):
+        print(f"  calling {model} (attempt {attempt}) ...", flush=True)
         start = time.perf_counter()
         try:
             if model == "qwen":
@@ -148,6 +150,7 @@ def run_one(model, prompt):
         except Exception as exc:  # record every failure; never drop the item
             err = f"{type(exc).__name__}: {exc}"[:300]
             if attempt < 3 and any(c in err for c in ("429", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE")):
+                print(f"  attempt {attempt} failed ({err[:120]}); waiting {20 * attempt}s, then retrying", flush=True)
                 time.sleep(20 * attempt)
                 continue
             return "", None, None, err, round(time.perf_counter() - start, 2), attempt
@@ -209,7 +212,7 @@ def main():
                     error=err,
                     config=("CPU, float32, greedy decoding, max_new_tokens=350, latency excludes model loading"
                             if model == "qwen" else
-                            "Gemini API free tier, temperature=0, max_output_tokens=1024, latency is wall-clock incl. network"),
+                            "Gemini API free tier, temperature=0, max_output_tokens=4096, latency is wall-clock incl. network"),
                     auto_hint=auto_hint(item, resp) if resp else "no response",
                     unknown_numbers=unknown_numbers(item, prompt, resp) if resp else "",
                     score="", notes="")
