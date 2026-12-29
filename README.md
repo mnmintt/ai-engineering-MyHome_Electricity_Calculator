@@ -49,3 +49,5 @@ Many households do not know which rooms and appliances consume the most electric
 | W1 | System map + project scope | README + project scope + observation sheet + system map | ✅ Completed |
 | W2 | Requirements + system design | Functional and non-functional requirements + architecture + ADR | ✅ Completed |
 | W3 | Data engineering: pipeline, lineage and workflows | Pipeline notebook + data inventory + pipeline diagram + pipeline decisions + cleaned dataset + manifests + V1 pipeline | ✅ Completed |
+| W4 | Data quality assessment and go/no-go gate | Data quality assessment report + gate decision: GO WITH CONDITIONS (check tariff rates against official sources; validate appliance and billing inputs) | ✅ Completed |
+| W5 | Model selection | Model selection decision record (`docs/week5_model_selection_decision_record.md`) + private evaluation set + raw and scored results + evaluation script. Decision: **Provisional** `gemini-3.5-flash-lite` (synthetic data only), fallback `gemini-3.6-flash` | ✅ Completed |
