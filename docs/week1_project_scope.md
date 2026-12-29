@@ -78,6 +78,7 @@ EduAdvisor focuses on education-related information and guidance, while MyHome E
 
 - **Mitigation:** Collect only the information needed for the system, avoid requesting unnecessary personal details, protect stored data, and avoid sending identifiable information to an AI service.
 
+
 ## Weekly Progress
 
 | Week | Focus | Deliverable | Status |
@@ -85,3 +86,5 @@ EduAdvisor focuses on education-related information and guidance, while MyHome E
 | W1 | System map + project scope | README + project scope + observation sheet + system map | ✅ Completed |
 | W2 | Requirements + system design | Functional and non-functional requirements + architecture + ADR | ✅ Completed |
 | W3 | Data engineering: pipeline, lineage and workflows | Pipeline notebook + data inventory + pipeline diagram + pipeline decisions + cleaned dataset + manifests + V1 pipeline | ✅ Completed |
+| W4 | Data quality assessment and go/no-go gate | Data quality assessment report + gate decision: GO WITH CONDITIONS (check tariff rates against official sources; validate appliance and billing inputs) | ✅ Completed |
+| W5 | Model selection | Model selection decision record (`docs/week5_model_selection_decision_record.md`) + private evaluation set + raw and scored results + evaluation script. Decision: **Provisional** `gemini-3.5-flash-lite` (synthetic data only), fallback `gemini-3.6-flash` | ✅ Completed |
