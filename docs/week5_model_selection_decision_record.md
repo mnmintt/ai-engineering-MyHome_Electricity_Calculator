@@ -184,7 +184,7 @@ Fine-tuning changes a model's weights. LoRA is a parameter-efficient method: it 
 | Author | Muhammad Iskandar Zulkarnain bin Mohamad Kamarul, A24AI0060, Section 2 |
 | Status | **PROVISIONAL:** `gemini-3.5-flash-lite`, synthetic data only, fallback `gemini-3.6-flash` |
 | Evidence | E1 raw results, E2 scored results, E3 evaluation set, E4 script |
-| Commit | [2026-12-30 the commit hash after committing] |
+| Commit | 0a9bfae |
 | Change from plan | `gemini-3.8-flash` unavailable, so `gemini-3.6-flash` was added; output limit raised for A2 after truncation |
 | Next review | After the Topic 6 prompt revision and rerun |
 
