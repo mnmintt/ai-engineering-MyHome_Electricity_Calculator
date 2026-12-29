@@ -37,7 +37,7 @@
 | Paid price per 1M tokens | $0.75 in / $3.75 out to 31 Dec 2026, then $1.50 / $7.50 (S05) | **N.V.** | $0.30 in / $2.50 out (S05) | None |
 | Sources | S02, S03, S05 | S09 | S02, S04, S05 | S06; revision hash **N.V.** |
 
-**Evidence sources** : S01 Gemini API Additional Terms, ai.google.dev/gemini-api/terms (updated 2026-04-28). S02 Gemini models page. S03 Gemini 3.8 Flash page. S04 Gemini 3.5 Flash-Lite page. S05 Gemini API pricing, aistudio.google.com/docs/pricing. S06 Qwen2.5-1.5B-Instruct model card, huggingface.co/Qwen/Qwen2.5-1.5B-Instruct. S07 Topic 4 Data Quality Assessment (own report). S08 student's computer (self-reported: Intel i7 10th gen, 16 GB RAM, NVIDIA MX230, so CPU-only inference). S09 Gemini 3.6 Flash page, ai.google.dev/gemini-api/docs/models/gemini-3.6-flash (updated 2026-10-30). Date checked: [2026-12-30] for S01 to S06 and S09. Own files: E1 `evaluation/week5_evaluation_results.csv` (raw log), E2 `week5_evaluation_results_scored.csv`, E3 `week5_private_eval.json`, E4 `notebooks/week5_model_selection.py`.
+**Evidence sources**: S01 Gemini API Additional Terms, ai.google.dev/gemini-api/terms (updated 2026-04-28). S02 Gemini models page. S03 Gemini 3.8 Flash page. S04 Gemini 3.5 Flash-Lite page. S05 Gemini API pricing, aistudio.google.com/docs/pricing. S06 Qwen2.5-1.5B-Instruct model card, huggingface.co/Qwen/Qwen2.5-1.5B-Instruct. S07 Topic 4 Data Quality Assessment (own report). S08 student's computer (self-reported: Intel i7 10th gen, 16 GB RAM, NVIDIA MX230, so CPU-only inference). S09 Gemini 3.6 Flash page, ai.google.dev/gemini-api/docs/models/gemini-3.6-flash (updated 2026-10-30). Date checked: 2026-12-30 for S01 to S06 and S09. Own files: E1 `evaluation/week5_evaluation_results.csv` (raw log), E2 `week5_evaluation_results_scored.csv`, E3 `week5_private_eval.json`, E4 `notebooks/week5_model_selection.py`.
 
 **Substitution.** `gemini-3.8-flash` returned no response in 11 attempts over two sessions (`ReadTimeout` after about 90 s, or `503 UNAVAILABLE` "high demand") (**Observed**, E1). The same key, script and prompts worked for the other Gemini models, so the cause is provider availability. `gemini-3.6-flash` was added as A2 to keep two hosted candidates. S09 calls it a previous-generation model, so retirement is an **Inferred risk**. The failed rows stay in the log.
 
@@ -150,7 +150,7 @@ Fine-tuning changes a model's weights. LoRA is a parameter-efficient method: it 
 
 **Why not the others:** A2 is about 12 times slower (median 20.9 s against 1.73 s), had 3 error rows in 17 calls and needs a higher output limit, so it is the fallback. C fails the non-negotiable H4 filter and the missing-data requirement, and is slowest (median 78.5 s). A has no valid test.
 
-**Unresolved:** (1) re-open evidence links and 2026-12-30 the dates; (2) check the 3.6 Flash price and all free-tier rate limits; (3) retest 3.8 Flash; (4) rerun after the prompt and rubric fixes; (5) confirm the borderline scores in E2.
+**Unresolved:** (1) check the 3.6 Flash price and all free-tier rate limits; (2) retest 3.8 Flash; (3) rerun after the prompt and rubric fixes; (4) confirm the borderline scores in E2.
 
 ## 8. Adaptation / intervention decision
 
