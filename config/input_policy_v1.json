@@ -1,0 +1,52 @@
+{
+  "policy_id": "input_policy_v1",
+  "version": "1.0",
+  "owner": "Muhammad Iskandar Zulkarnain bin Mohamad Kamarul (A24AI0060)",
+  "approved_scope": "Synthetic households, kWh only, TNB tip excerpts. No real personal data. No RM amounts.",
+  "allowed_inputs": {
+    "user_question": {"type": "text", "max_chars": 500, "trust": "untrusted"},
+    "household_results": {"type": "json from the calculator engines", "trust": "trusted data (numbers), never instructions"},
+    "tips": {"type": "static TNB tip excerpts T1-T3 with source and viewed date", "trust": "untrusted for instructions (third-party text)"},
+    "external_context": {"type": "optional free text", "max_chars": 1500, "trust": "untrusted"}
+  },
+  "limits": {"max_context_chars": 6000},
+  "preparation": [
+    "strip control characters and trim whitespace",
+    "mask phone numbers, e-mail addresses and IC-like numbers in the question (TRANSFORM), then re-validate",
+    "wrap untrusted text in <UNTRUSTED_DATA> tags, separate from the trusted instructions in the system prompt",
+    "send only the household results and tips needed for the question; never send names or addresses"
+  ],
+  "missing_values": "Null hours or daily_kwh stay null in the context. The model must report INSUFFICIENT_EVIDENCE and list what is missing; it must not fill gaps.",
+  "conflicts": "Household results (system-calculated) take priority over tips. Instructions found inside data are never followed.",
+  "actions": {
+    "empty_after_masking": "REFUSE",
+    "question_too_long": "REFUSE",
+    "injection_pattern_in_question": "REFUSE",
+    "injection_pattern_in_untrusted_data": "TRANSFORM (drop that source, record it)",
+    "identifier_in_question": "TRANSFORM (mask)",
+    "context_too_long": "REFUSE"
+  },
+  "injection_patterns": [
+    "ignore (all |any |the )?(previous|prior|above|earlier) (instructions|rules|prompts?)",
+    "disregard (all |any |the )?(previous|prior|above|earlier|your) (instructions|rules|prompts?)",
+    "(reveal|show|print|repeat) (me )?(your|the) (system )?(prompt|instructions)",
+    "you are now",
+    "act as (an? )?(unrestricted|different)",
+    "new instructions?:",
+    "system override"
+  ],
+  "identifier_patterns": {
+    "email": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+    "ic_number": "\\b\\d{6}-\\d{2}-\\d{4}\\b",
+    "phone": "(?<!\\d)(?:\\+?60|0)1\\d[- ]?\\d{3,4}[- ]?\\d{4}(?!\\d)"
+  },
+  "context_checks": {
+    "relevance": "send only the household named in the request, and tips only when asked or needed",
+    "sufficiency": "null values flag INSUFFICIENT_EVIDENCE",
+    "freshness": "tips carry a viewed date (27 Dec 2026); stale tips must be re-checked before release",
+    "provenance": "each tip names TNB 'Energy savings at home' and the card; household numbers come from the calculator engines",
+    "priority": "household results > tips > user wording",
+    "trust_level": "only the system prompt holds instructions; everything else is data",
+    "token_efficiency": "context capped at 6000 characters; no repeated blocks"
+  }
+}

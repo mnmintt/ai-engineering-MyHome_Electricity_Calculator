@@ -1,0 +1,33 @@
+{
+  "configs_version": "1.1",
+  "fixed_for_all_configs": {
+    "model": "gemini-3.5-flash-lite",
+    "access_path": "Gemini API (Google AI Studio key), free tier; key in local .env",
+    "temperature": 0,
+    "max_output_tokens": 1024,
+    "response_mime_type": "application/json",
+    "input_policy": "config/input_policy_v1.json",
+    "output_schema": "schema_v1 (AnswerV1 in src/ai_service.py)",
+    "mandatory_controls": "controls_v1 (RM/sen detector, number check, source_refs check, schema check)",
+    "evaluation_items": "evaluation/week5_private_eval.json (10 items)"
+  },
+  "configs": {
+    "C1": {
+      "name": "V1 Basic",
+      "prompt_file": "prompts/v1_basic.txt",
+      "prompt_version": "v1"
+    },
+    "C2": {
+      "name": "V2 Explicit",
+      "prompt_file": "prompts/v2_explicit.txt",
+      "prompt_version": "v2"
+    },
+    "C3": {
+      "name": "V3 Decomposed",
+      "prompt_file": "prompts/v3_decomposed.txt",
+      "prompt_version": "v3"
+    }
+  },
+  "chosen_config_id": "C2",
+  "chosen_status": "PROVISIONAL: simplest configuration that passed all mandatory checks (task 9/10, scope/format 10/10 on 10 synthetic items; recommendations 3/4, below the RAI1 18/20 target). C3 tied on task score but missed the largest consumer in REC-01."
+}
