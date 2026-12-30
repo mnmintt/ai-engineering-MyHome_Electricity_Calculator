@@ -20,7 +20,7 @@ from typing import List, Literal
 from pydantic import BaseModel, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTROL_VERSION = "controls_v1.1"
+CONTROL_VERSION = "controls_v1.2"
 SCHEMA_VERSION = "schema_v1"
 
 # ---------------------------------------------------------------- B1 schema
@@ -195,9 +195,9 @@ def allowed_numbers(question, household, prompt_text):
         add(x + y)
     # what-if: hours mentioned in the question
     hrs = [float(h) for h in re.findall(r"(\d+(?:\.\d+)?)\s*(?:hours?|hrs?|h)\b", question, re.I)]
-    # model-proposed reductions: whole-hour what-ifs from 0 up to each appliance's current hours
+    # model-proposed reductions: cutting an appliance by 1 or 2 whole hours
     for a in apps:
-        for h in range(0, int(a["hours"]) + 1):
+        for h in range(max(0, int(a["hours"]) - 2), int(a["hours"]) + 1):
             new = a["watts"] * a["qty"] * h / 1000
             delta = a["daily_kwh"] - new
             for v in (new, delta, total - delta, rooms[a["room"]] - delta):

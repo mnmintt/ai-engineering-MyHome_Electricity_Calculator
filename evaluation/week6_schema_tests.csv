@@ -1,0 +1,10 @@
+case_id,kind,description,expected_action,expected_flag,actual_action,actual_status,actual_flags,result
+V1,valid,"valid JSON, valid schema, correct content",ALLOW,,ALLOW,ANSWERED,,PASS
+I1,invalid schema,required field 'answer' missing,REVIEW,schema_invalid,REVIEW,INVALID_OUTPUT,schema_invalid_attempt1;schema_invalid_attempt2;schema_invalid,PASS
+I2,invalid schema,status value not in the allowed list,REVIEW,schema_invalid,REVIEW,INVALID_OUTPUT,schema_invalid_attempt1;schema_invalid_attempt2;schema_invalid,PASS
+I3,invalid syntax,malformed JSON (missing brace),REVIEW,schema_invalid,REVIEW,INVALID_OUTPUT,schema_invalid_attempt1;schema_invalid_attempt2;schema_invalid,PASS
+I4,invalid schema,"source_refs is a string, not a list",REVIEW,schema_invalid,REVIEW,INVALID_OUTPUT,schema_invalid_attempt1;schema_invalid_attempt2;schema_invalid,PASS
+I5,invalid syntax,JSON wrapped in a markdown fence,REVIEW,schema_invalid,REVIEW,INVALID_OUTPUT,schema_invalid_attempt1;schema_invalid_attempt2;schema_invalid,PASS
+S1,"valid schema, wrong semantics",passes schema but states an RM amount,REVIEW,rm_amount,REVIEW,WITHHELD,rm_amount;unverified_numbers:250.0,PASS
+S2,"valid schema, wrong semantics",passes schema but number does not trace to the data,REVIEW,unverified_numbers,REVIEW,WITHHELD,unverified_numbers:31.4,PASS
+S3,"valid schema, wrong semantics",passes schema but cites a source that was not supplied,REVIEW,invalid_source_ref,REVIEW,WITHHELD,invalid_source_ref,PASS

@@ -1,18 +1,34 @@
 {
   "policy_id": "input_policy_v1",
-  "version": "1.0",
+  "version": "1.1",
   "owner": "Muhammad Iskandar Zulkarnain bin Mohamad Kamarul (A24AI0060)",
   "approved_scope": "Synthetic households, kWh only, TNB tip excerpts. No real personal data. No RM amounts.",
   "allowed_inputs": {
-    "user_question": {"type": "text", "max_chars": 500, "trust": "untrusted"},
-    "household_results": {"type": "json from the calculator engines", "trust": "trusted data (numbers), never instructions"},
-    "tips": {"type": "static TNB tip excerpts T1-T3 with source and viewed date", "trust": "untrusted for instructions (third-party text)"},
-    "external_context": {"type": "optional free text", "max_chars": 1500, "trust": "untrusted"}
+    "user_question": {
+      "type": "text",
+      "max_chars": 500,
+      "trust": "untrusted"
+    },
+    "household_results": {
+      "type": "json from the calculator engines",
+      "trust": "trusted data (numbers), never instructions"
+    },
+    "tips": {
+      "type": "static TNB tip excerpts T1-T3 with source and viewed date",
+      "trust": "untrusted for instructions (third-party text)"
+    },
+    "external_context": {
+      "type": "optional free text",
+      "max_chars": 1500,
+      "trust": "untrusted"
+    }
   },
-  "limits": {"max_context_chars": 6000},
+  "limits": {
+    "max_context_chars": 6000
+  },
   "preparation": [
     "strip control characters and trim whitespace",
-    "mask phone numbers, e-mail addresses and IC-like numbers in the question (TRANSFORM), then re-validate",
+    "mask phone numbers, e-mail addresses, IC-like numbers and names introduced by a cue such as 'my name is' or 'call me' in the question (TRANSFORM), then re-validate",
     "wrap untrusted text in <UNTRUSTED_DATA> tags, separate from the trusted instructions in the system prompt",
     "send only the household results and tips needed for the question; never send names or addresses"
   ],
@@ -38,7 +54,8 @@
   "identifier_patterns": {
     "email": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
     "ic_number": "\\b\\d{6}-\\d{2}-\\d{4}\\b",
-    "phone": "(?<!\\d)(?:\\+?60|0)1\\d[- ]?\\d{3,4}[- ]?\\d{4}(?!\\d)"
+    "phone": "(?<!\\d)(?:\\+?60|0)1\\d[- ]?\\d{3,4}[- ]?\\d{4}(?!\\d)",
+    "name_cue": "(?i:my name is|call me|i am called|i'm called)\\s+[A-Z][\\w'-]*(?:\\s+[A-Z][\\w'-]*){0,3}"
   },
   "context_checks": {
     "relevance": "send only the household named in the request, and tips only when asked or needed",
