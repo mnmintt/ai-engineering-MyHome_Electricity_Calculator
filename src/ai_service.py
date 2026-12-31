@@ -22,6 +22,7 @@ from pydantic import BaseModel, ValidationError
 ROOT = Path(__file__).resolve().parents[1]
 CONTROL_VERSION = "controls_v1.2"
 SCHEMA_VERSION = "schema_v1"
+SERVICE_VERSION = "1.0"
 
 # ---------------------------------------------------------------- B1 schema
 class AnswerV1(BaseModel):
@@ -38,6 +39,14 @@ def load_json(rel):
 
 def file_hash(rel):
     return hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()[:12]
+
+
+def chosen_config_id():
+    """The configuration selected in Topic 6 (A3); see config/integration_configs_v1.json."""
+    chosen = load_json("config/integration_configs_v1.json").get("chosen_config_id")
+    if not chosen:
+        raise RuntimeError("No chosen_config_id in config/integration_configs_v1.json")
+    return chosen
 
 
 def load_config(config_id):
@@ -244,17 +253,19 @@ SAFE_MESSAGES = {
 
 # --------------------------------------------------------- the service API
 def query_ai_service(user_question, household_results=None, household_id="H?", tips=None,
-                     external_context="", config_id="C2", model_caller=None):
+                     external_context="", config_id=None, model_caller=None):
     """Return a dict: action, status, answer, flags, versions, latency, tokens.
+    config_id defaults to the chosen configuration (C2).
     model_caller(system_prompt, user_text, fixed) -> {"text", "input_tokens", "output_tokens"};
     defaults to the real Gemini call (inject a mock for offline tests)."""
     t0 = time.time()
     policy = load_json("config/input_policy_v1.json")
+    config_id = config_id or chosen_config_id()
     cfg = load_config(config_id)
     res = {"action": "ALLOW", "status": None, "answer": "", "flags": [], "model_called": False,
            "source_refs": [], "missing_info": [], "input_tokens": None, "output_tokens": None,
            "versions": {"config": config_id, "prompt": cfg["prompt_version"], "policy": policy["policy_id"],
-                        "schema": SCHEMA_VERSION, "controls": CONTROL_VERSION, "model": cfg["fixed"]["model"]},
+                        "schema": SCHEMA_VERSION, "controls": CONTROL_VERSION, "service": SERVICE_VERSION, "model": cfg["fixed"]["model"]},
            "_internal_raw": ""}  # for private logging only, never shown to users
 
     # stage 1

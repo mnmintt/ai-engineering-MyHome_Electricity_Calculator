@@ -1,0 +1,62 @@
+{
+  "bundle_id": "integration_bundle_v1",
+  "bundle_version": "1.0",
+  "date": "2026-12-31",
+  "owner": "Muhammad Iskandar Zulkarnain bin Mohamad Kamarul (A24AI0060)",
+  "status": "PROVISIONAL (synthetic data only)",
+  "change_reason": "Topic 6: first integration of the model with input policy, prompt, output schema and guardrails",
+  "parent_bundle": null,
+  "model": {
+    "id": "gemini-3.5-flash-lite",
+    "access_path": "Gemini API (Google AI Studio key), free tier; key in local .env",
+    "msdr": "docs/week5_model_selection_decision_record.md (v1.0, PROVISIONAL)",
+    "settings": {
+      "temperature": 0,
+      "max_output_tokens": 1024,
+      "response_mime_type": "application/json"
+    }
+  },
+  "configuration": {
+    "chosen_config_id": "C2",
+    "name": "V2 Explicit",
+    "prompt_file": "prompts/v2_explicit.txt",
+    "prompt_version": "v2",
+    "selection": "PROVISIONAL: simplest configuration that passed all mandatory checks (task 9/10, scope/format 10/10 on 10 synthetic items; recommendations 3/4, below the RAI1 18/20 target). C3 tied on task score but missed the largest consumer in REC-01."
+  },
+  "versions": {
+    "service": "1.0",
+    "input_policy": "input_policy_v1 v1.1",
+    "output_schema": "schema_v1",
+    "controls": "controls_v1.2"
+  },
+  "file_hashes_sha256_16": {
+    "src/ai_service.py": "ed1e21737fe44064",
+    "prompts/v2_explicit.txt": "a904cfb7a6b83d07",
+    "config/input_policy_v1.json": "890afe2f93731512",
+    "config/integration_configs_v1.json": "bdbc9a1ba3538735",
+    "evaluation/week5_private_eval.json": "ca847025df9ddfad",
+    "evaluation/week6_prompt_context_comparison.csv": "c39e81fbe28d3095",
+    "evaluation/week6_schema_tests.csv": "91a8bb2494f1f360",
+    "evaluation/week6_control_tests.csv": "de25a0f785e09cc3",
+    "evaluation/week6_security_tests.csv": "8e54fd819cc9b337",
+    "evaluation/week6_integration_results.csv": "9f6b4e1f7ae91cb0",
+    "data/week3_manifest.json": "0176c58722d07af1"
+  },
+  "data_gate": "Topic 4: GO WITH CONDITIONS (data/week3_manifest.json hash above; the AI does not use this dataset)",
+  "evaluation": {
+    "items": "evaluation/week5_private_eval.json (10 synthetic items, hash above)",
+    "baseline": "evaluation/week5_evaluation_results_scored.csv",
+    "comparison": "evaluation/week6_prompt_context_comparison.csv",
+    "final_retest": "evaluation/week6_integration_results.csv"
+  },
+  "do_not_publish": [
+    "API key (.env)",
+    "evaluation/private/ raw model outputs"
+  ],
+  "known_limits": [
+    "synthetic data only; free tier terms",
+    "number check is a heuristic",
+    "names without a cue phrase are not masked (S05b)",
+    "10 items, one run per case"
+  ]
+}

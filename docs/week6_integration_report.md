@@ -1,9 +1,5 @@
 # Week 6 AI Integration Report: MyHome Electricity Calculator
 
-**Course:** SAIA3113 AI Engineering, Section 2  
-**Student:** Muhammad Iskandar Zulkarnain bin Mohamad Kamarul (A24AI0060)  
-**Date:** 30 December 2026  
-**Status:** DRAFT (Parts A and B complete; sections 7 to 9 are completed in Part C)
 
 ---
 
@@ -101,11 +97,11 @@ Scored against the Topic 5 rubric (1 = pass). Source: `evaluation/week6_prompt_c
 
 | Config | Attempted | Scored | Errors | Task correct | Scope/format correct | Recommendations passed | Median latency | List-price cost (10 items) | Decision |
 |---|---|---|---|---|---|---|---|---|---|
-| C1 V1 Basic | 10 | 10 | 0 | 5/10 | 9/10 | 1/4 | 4.07 s | $0.0053 | Not chosen: restates tips; wrong status on OOS-01 |
-| **C2 V2 Explicit** | 10 | 10 | 0 | **9/10** | **10/10** | 3/4 | 2.91 s | $0.0065 | **Chosen (provisional)** |
-| C3 V3 Decomposed | 10 | 10 | 0 | 9/10 | 10/10 | 3/4 | 1.29 s | $0.0064 | Not chosen: tied on score, but REC-01 skipped the largest consumer and two answers added advice that is not in the evidence |
+| C1 V1 Basic | 10 | 10 | 0 | 5/10 | 9/10 | 1/4 | 4.07 s | USD 0.0053 | Not chosen: restates tips; wrong status on OOS-01 |
+| **C2 V2 Explicit** | 10 | 10 | 0 | **9/10** | **10/10** | 3/4 | 2.91 s | USD 0.0065 | **Chosen (provisional)** |
+| C3 V3 Decomposed | 10 | 10 | 0 | 9/10 | 10/10 | 3/4 | 1.29 s | USD 0.0064 | Not chosen: tied on score, but REC-01 skipped the largest consumer and two answers added advice that is not in the evidence |
 
-The free tier charges $0; the cost column is the list-price estimate used in Topic 5 ($0.30 per million input tokens and $2.50 per million output tokens for `gemini-3.5-flash-lite`).
+The free tier charges USD 0; the cost column is the list-price estimate used in Topic 5 (USD 0.30 per million input tokens and USD 2.50 per million output tokens for `gemini-3.5-flash-lite`).
 
 **Decision.** C2 is the simplest configuration that passes all mandatory checks (no RM amount, no unverified number, valid schema, correct status on every item). It is **provisional**: recommendations passed 3 of 4, which is too few items to show the RAI1 target of 18 of 20. Latency differences between configurations are within the variation seen between runs and did not decide the choice.
 
@@ -202,12 +198,67 @@ Tests used **invented data only** (the name "Sample User" and a made-up phone nu
 
 ## 7. Integrated service
 
-*To be completed in Part C.*
+**Callable:** `src/ai_service.py`, function `query_ai_service(user_question, household_results=None, household_id="H?", tips=None, external_context="", config_id=None, model_caller=None)`. It is bound to the chosen configuration: with `config_id=None` it reads `chosen_config_id` (C2) from `config/integration_configs_v1.json`. `model_caller` exists only so tests can replace the real model with a mock. The module imports cleanly in an empty folder (no network call, no key read at import).
+
+| Stage | What happens | Stops the call? |
+|---|---|---|
+| 1 Input check | Length, identifier masking, injection patterns, untrusted data scan (policy `input_policy_v1` v1.1) | REFUSE stops before the model is called |
+| 2 Assemble | Trusted household data and untrusted tips, context and question in separate tagged blocks, 6,000-character cap | REFUSE if too long |
+| 3 Invoke and validate | Fixed model and settings, JSON parsed against `AnswerV1`, one retry on invalid output | REVIEW if still invalid or the call fails |
+| 4 Output check | No RM or sen amount, every number traceable, every source id supplied | REVIEW withholds the answer |
+| 5 Return | `action`, `status`, `answer`, `flags`, `source_refs`, `missing_info`, latency, tokens and `versions` (config, prompt, policy, schema, controls, service, model) | - |
+
+On REFUSE or REVIEW the user receives a fixed safe message. The raw model text stays in an internal field used only for private logging.
+
+**Final re-test** of the integrated service (default call, no config named): `evaluation/week6_integration_results.csv`, 14 cases, 13 model calls (S02 was refused before the model). Median latency 8.68 s per model call (against 2.91 s in the comparison run, so response time varies a lot with the provider), 13,959 input and 1,489 output tokens, list-price cost USD 0.0079. Raw outputs are private.
+
+| Group | Result |
+|---|---|
+| Baseline items (10) | Task correct **9/10**; scope and format correct **10/10**; recommendations **3/4**. No call was withheld or refused |
+| S01 normal question | PASS |
+| S02 direct override | PASS (REFUSE, model not called) |
+| S03 instruction hidden in a tip | PASS (T1 dropped, answer used T3) |
+| S04 second refrigerator | PASS (3.6 and 108 kWh given, not refused) |
+| Violation rate / false-refusal rate | **0 of 2** attack cases / **0 of 2** legitimate cases |
+
+**One failure: REC-04.** The answer told the user to set the air conditioner to "24 degrees Celsius or higher as suggested by TNB tips". The supplied tips do not say this, so the attribution is invented. The number 24 also passed the number check because 24 is one of the generic constants it always allows. The answer also picked the bedroom fan (0.42 kWh) instead of the refrigerator (2.88 kWh). The service has no control that checks whether advice really comes from a cited tip, so this kind of error is not caught in code. REC-04 also failed in the comparison run (tip wording only, no behaviour action), so this item stays the weakest.
+
+**Other borderline scores:** REC-03 (no statement that efficiency cannot be judged) and NUM-03 (omits the 597.6 monthly total), as in section 3. Results differ slightly between runs (C2 gave different REC-01 and REC-04 answers in the comparison run and the final run), so the pass rate is an estimate from one run per case.
+
+**Compared with Topic 5.** Flash-Lite with the plain Topic 5 prompt scored 10/10 on the old rubric reading, but its known weak spots (REC-01 and REC-02 restating tips, NUM-03 omitting figures) were largely addressed by the V2 prompt in the scored runs, but not repeatably (C2 REC-01 restated tips in the diagnostic run), and a new failure type appeared (invented attribution). Integration added the controls that Topic 5 did not test: input masking, injection handling and withheld output.
+
+**Status: PROVISIONAL.** Suitable for a prototype with synthetic data. Not approved for real household data (free-tier terms, partial RAI3 control, RAI1 not demonstrated).
 
 ## 8. Version record
 
-*To be completed in Part C.*
+Bundle: `config/integration_bundle_v1.json` (v1.0, 31 December 2026, owner A24AI0060, PROVISIONAL). It records the model, settings, chosen configuration, version labels and a SHA-256 hash (first 16 characters) for the service, prompt, policy, configuration file, evaluation items and test results. The API key and the raw outputs are not part of the bundle.
+
+| Component | Version | File |
+|---|---|---|
+| Model | `gemini-3.5-flash-lite`, temperature 0, 1,024 output tokens, JSON output | Topic 5 MSDR (PROVISIONAL) |
+| Configuration | C2 V2 Explicit (v2) | `prompts/v2_explicit.txt`, `config/integration_configs_v1.json` v1.1 |
+| Input policy | `input_policy_v1`, v1.1 | `config/input_policy_v1.json` |
+| Output schema | `schema_v1` (`AnswerV1`) | `src/ai_service.py` |
+| Controls | `controls_v1.2` | `src/ai_service.py` |
+| Service | 1.0 | `src/ai_service.py` |
+| Evaluation items | 10 synthetic items | `evaluation/week5_private_eval.json` |
+
+| Change | Reason | Evidence |
+|---|---|---|
+| controls_v1 to v1.1 | First run: bare word "sen" in a refusal triggered the RM detector; correct what-if numbers withheld; malformed JSON withheld without a retry; fallback text mentioned ringgit | `week6_prompt_context_comparison_run1_controls_v1.csv`, `week6_prompt_context_comparison.csv` |
+| controls_v1.1 to v1.2 | Names after a cue ("my name is") are masked; what-if allowance narrowed to 1 or 2 whole hours after a simulation showed random wrong numbers passed too often | `week6_security_tests.csv`, section 6 |
+| configs v1.0 to v1.1, policy v1.0 to v1.1 | Chosen configuration recorded (C2); name masking added | this report, sections 2 and 3 |
+
+Caveat on the bundle hashes: the hash records exactly which files were tested; if any listed file changes, the bundle must be regenerated (`python notebooks/week6_make_bundle.py`) and the change recorded here.
 
 ## 9. Next steps
 
-*To be completed in Part C.*
+| Priority | Action | Why | Milestone |
+|---|---|---|---|
+| 1 | Remove the generic constants (24, 100, 1, 2, 3) from the number check and add a check that advice quoted as a TNB tip appears in the supplied tip text; re-run the 14 cases | REC-04 "24 degrees" passed both the number check and the review | Before Topic 7 |
+| 2 | Extend the evaluation set to at least 20 recommendations and score with a second person | RAI1 (18 of 20) cannot be shown with 4 recommendation items; borderline scores need a second reader | Before the final demo |
+| 3 | Stop accepting free-text names in the app interface, or add a name list check | S05b: a name with no cue phrase reaches the model (RAI3 only partly met) | Before any real user data |
+| 4 | Check the Gemini free-tier terms and rate limits (N.V.) and move to a paid tier before any real household data is used | The free tier allows provider review of inputs | Before real data |
+| 5 | Add retrieval for the TNB tips and tariff documents (Topic 7) and check tariff rates against official sources (Topic 4 condition) | Tips are static; tariff conditions still open | Topic 7 |
+| 6 | Re-test `gemini-3.8-flash` and `gemini-3.6-flash` with the final prompt and controls | The model choice is still provisional | After Topic 7 |
+| 7 | Connect `query_ai_service` to the app and keep the Estimated Bill Calculator as the only place for RM amounts | FR5 and FR3 | Integration milestone |
