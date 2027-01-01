@@ -52,3 +52,13 @@ Many households do not know which rooms and appliances consume the most electric
 | W4 | Data quality assessment and go/no-go gate | Data quality assessment report + gate decision: GO WITH CONDITIONS (check tariff rates against official sources; validate appliance and billing inputs) | ✅ Completed |
 | W5 | Model selection | Model selection decision record (`docs/week5_model_selection_decision_record.md`) + private evaluation set + raw and scored results + evaluation script. Decision: **Provisional** `gemini-3.5-flash-lite` (synthetic data only), fallback `gemini-3.6-flash` | ✅ Completed |
 | W6 | AI integration | AI service (`src/ai_service.py`), prompt and context comparison, output schema, guardrails, security tests, integration report (`docs/week6_integration_report.md`). Chosen configuration C2 on `gemini-3.5-flash-lite` (**Provisional**, synthetic data only) | ✅ Completed |
+
+## Topic 6 — AI integration
+
+- **Model and configuration:** `gemini-3.5-flash-lite` (Gemini API free tier, synthetic data only), configuration **C2 V2 Explicit** (`prompts/v2_explicit.txt`), temperature 0. Status: **Provisional**
+- **Service:** [`src/ai_service.py`](src/ai_service.py), function `query_ai_service`. Five stages: input check, assemble, invoke and validate, output check, return with version metadata
+- **Report:** [`docs/week6_integration_report.md`](docs/week6_integration_report.md) (PDF: [`docs/week6_integration_report.pdf`](docs/week6_integration_report.pdf))
+- **Evidence:** [prompt comparison](evaluation/week6_prompt_context_comparison.csv), [schema tests](evaluation/week6_schema_tests.csv), [control tests](evaluation/week6_control_tests.csv), [security tests](evaluation/week6_security_tests.csv), [integration results](evaluation/week6_integration_results.csv). Configuration: [`config/integration_bundle_v1.json`](config/integration_bundle_v1.json)
+- **Results:** final re-test baseline task 9/10, scope and format 10/10, recommendations 3/4; security cases in the final re-test: 0/2 violations and 0/2 false refusals; full security run: 1/7 violations (a name with no cue phrase was not masked) and 0/3 false refusals
+- **Limitations:** synthetic data only; 10 items, one run per case; the number check is a heuristic; names without a cue phrase are not masked; RAI1 (18 of 20 recommendations) not yet demonstrated
+- **Next milestone:** tighten the number check, extend the evaluation set to 20 recommendations, add retrieval (Topic 7)
